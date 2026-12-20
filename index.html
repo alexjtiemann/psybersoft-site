@@ -1,0 +1,540 @@
+<!doctype html>
+<!--
+  psybersoft.com — PsyberSoft LLC's own one-page site. Not part of the web app
+  and not served by the storefront host (apps/web): it is the platform
+  company's page, and loomatik.com is Loomatik Ltd.'s.
+
+  One self-contained file on purpose: no script, no form, no cookie, no
+  third-party request, no build step. Any static host can serve it as it is.
+  Why it exists and where it is hosted: FOUNDER_ACTIONS.md, "A one-page site on
+  psybersoft.com". The host is Cloudflare Pages (ruled 2026-12-11); `_headers`
+  beside this file is Pages' response-header file, and it adds what a <meta>
+  cannot (no framing). The policy below is repeated there: change both.
+
+  Two things to keep true when editing:
+  - The platform's public name is undecided. Do not put a product name here.
+  - PsyberSoft does not sell to the public. The storefront is the seller.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>PsyberSoft LLC — software for print-on-demand storefronts</title>
+    <meta
+      name="description"
+      content="PsyberSoft LLC builds and operates a hosted software platform for print-on-demand storefronts: a garment designer in the browser, artist-licensed artwork, checkout and automated print fulfilment."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://psybersoft.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://psybersoft.com/" />
+    <meta property="og:title" content="PsyberSoft LLC" />
+    <meta
+      property="og:description"
+      content="Software for print-on-demand storefronts: a garment designer, artist-licensed artwork, checkout and automated print fulfilment."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316171a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23f4f1ea' stroke-width='1.6'/%3E%3Cpath d='M16 4v24M4 16h24' stroke='%23f4f1ea' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --paper: #f4f1ea;
+        --panel: #ebe7dd;
+        --ink: #16171a;
+        --muted: #55575e;
+        --rule: #cfc9bb;
+        --accent: #a3154f;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #121316;
+          --panel: #1a1c20;
+          --ink: #ecebe6;
+          --muted: #a2a4ab;
+          --rule: #32353b;
+          --accent: #ff7fb0;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 1.0625rem/1.6 var(--sans);
+      }
+      a {
+        color: inherit;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 0.09em;
+        text-underline-offset: 0.2em;
+      }
+      a:hover {
+        color: var(--accent);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd,
+      ol {
+        margin: 0;
+      }
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+
+      .wrap {
+        width: min(100% - 3rem, 66rem);
+        margin-inline: auto;
+      }
+      .label {
+        font: 500 0.75rem/1.4 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ── Masthead ─────────────────────────────────────────── */
+      .mast {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+        padding-block: 1.75rem;
+      }
+      .wordmark {
+        font: 600 1.375rem/1 var(--serif);
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+      .wordmark small {
+        margin-left: 0.45em;
+        font: 500 0.6875rem/1 var(--mono);
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+      .mast nav {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.9375rem;
+      }
+      .mast nav a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .mast nav a:hover {
+        color: var(--accent);
+      }
+
+      /* ── Hero: a sheet with crop marks ────────────────────── */
+      .sheet {
+        position: relative;
+        margin-block: 1.75rem 0;
+        padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+        background: var(--panel);
+      }
+      .crop {
+        position: absolute;
+        width: 1.25rem;
+        height: 1.25rem;
+        color: var(--ink);
+      }
+      .crop::before,
+      .crop::after {
+        content: "";
+        position: absolute;
+        background: currentColor;
+      }
+      .crop::before {
+        width: 0.875rem;
+        height: 1px;
+      }
+      .crop::after {
+        width: 1px;
+        height: 0.875rem;
+      }
+      .crop.tl {
+        top: -1.25rem;
+        left: -1.25rem;
+      }
+      .crop.tr {
+        top: -1.25rem;
+        right: -1.25rem;
+      }
+      .crop.bl {
+        bottom: -1.25rem;
+        left: -1.25rem;
+      }
+      .crop.br {
+        bottom: -1.25rem;
+        right: -1.25rem;
+      }
+      .crop.tl::before,
+      .crop.bl::before {
+        left: 0;
+      }
+      .crop.tr::before,
+      .crop.br::before {
+        right: 0;
+      }
+      .crop.tl::before,
+      .crop.tr::before {
+        bottom: 0;
+      }
+      .crop.bl::before,
+      .crop.br::before {
+        top: 0;
+      }
+      .crop.tl::after,
+      .crop.tr::after {
+        top: 0;
+      }
+      .crop.bl::after,
+      .crop.br::after {
+        bottom: 0;
+      }
+      .crop.tl::after,
+      .crop.bl::after {
+        right: 0;
+      }
+      .crop.tr::after,
+      .crop.br::after {
+        left: 0;
+      }
+
+      .sheet h1 {
+        max-width: 17ch;
+        margin-top: 1.25rem;
+        font: 600 clamp(2.25rem, 6.2vw, 4.25rem) / 1.04 var(--serif);
+        letter-spacing: -0.022em;
+        text-wrap: balance;
+      }
+      .lead {
+        max-width: 38rem;
+        margin-top: 1.5rem;
+        font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .lead strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.8rem 1.25rem;
+        background: var(--ink);
+        color: var(--paper);
+        font: 500 0.9375rem/1.2 var(--mono);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+      .cta:hover {
+        background: var(--accent);
+        color: var(--paper);
+      }
+
+      /* ── Sections ─────────────────────────────────────────── */
+      section {
+        padding-block: clamp(3rem, 7vw, 5rem) 0;
+      }
+      section > h2 {
+        max-width: 24ch;
+        margin-top: 0.75rem;
+        font: 600 clamp(1.625rem, 3.4vw, 2.375rem) / 1.12 var(--serif);
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+        gap: 0 2.25rem;
+        margin-top: 2.25rem;
+      }
+      .steps li {
+        padding-block: 1.25rem 1.75rem;
+        border-top: 1px solid var(--rule);
+      }
+      .steps .n {
+        font: 500 0.75rem/1 var(--mono);
+        letter-spacing: 0.14em;
+        color: var(--accent);
+      }
+      .steps h3 {
+        margin-top: 0.75rem;
+        font: 600 1.125rem/1.3 var(--sans);
+      }
+      .steps p {
+        margin-top: 0.45rem;
+        font-size: 0.96875rem;
+        color: var(--muted);
+      }
+
+      .roles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 1.25rem;
+        margin-top: 2.25rem;
+      }
+      .role {
+        padding: 1.5rem 1.5rem 1.75rem;
+        border: 1px solid var(--rule);
+      }
+      .role h3 {
+        font: 600 1.1875rem/1.3 var(--serif);
+      }
+      .role p {
+        margin-top: 0.6rem;
+        font-size: 0.96875rem;
+        color: var(--muted);
+      }
+      .note {
+        max-width: 44rem;
+        margin-top: 2rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--accent);
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 1.5rem 3rem;
+        margin-top: 2rem;
+      }
+      .contact dt {
+        margin-bottom: 0.3rem;
+      }
+      .contact dd {
+        font-size: 1.125rem;
+        overflow-wrap: anywhere;
+      }
+
+      .fine {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 1.5rem 3rem;
+        margin-top: 2rem;
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+      .fine h3 {
+        margin-bottom: 0.5rem;
+        font: 600 1rem/1.3 var(--sans);
+        color: var(--ink);
+      }
+      .fine p + p {
+        margin-top: 0.6rem;
+      }
+
+      /* ── Footer: colour bar and registration target ───────── */
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-top: clamp(3.5rem, 8vw, 6rem);
+        padding-block: 1.5rem 2.5rem;
+        border-top: 1px solid var(--rule);
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .bar svg {
+        display: block;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="mast">
+        <a class="wordmark" href="#top" aria-label="PsyberSoft LLC">PsyberSoft<small>LLC</small></a>
+        <nav aria-label="On this page">
+          <a href="#platform">Platform</a>
+          <a href="#roles">Who does what</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <div class="sheet">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+
+          <p class="label">Platform software · Print on demand</p>
+          <h1>Software that runs print-on-demand storefronts.</h1>
+          <p class="lead">
+            <strong>PsyberSoft LLC</strong> builds and operates a hosted platform for custom-apparel
+            shops: a garment designer in the browser, artwork licensed from artists, checkout, and
+            automated print fulfilment.
+          </p>
+          <a class="cta" href="mailto:contact@psybersoft.com">contact@psybersoft.com</a>
+        </div>
+
+        <section id="platform" aria-labelledby="platform-h">
+          <p class="label">The platform</p>
+          <h2 id="platform-h">From a shopper's idea to a printed garment.</h2>
+          <ol class="steps">
+            <li>
+              <span class="n">01</span>
+              <h3>Design</h3>
+              <p>
+                Shoppers build a design in the browser, arranging artwork on each print surface of a
+                garment and turning the result in a 3D preview.
+              </p>
+            </li>
+            <li>
+              <span class="n">02</span>
+              <h3>Licensing rules</h3>
+              <p>
+                Artists decide how their work may be combined and on which products. The software
+                checks every change to a design against those rules.
+              </p>
+            </li>
+            <li>
+              <span class="n">03</span>
+              <h3>Checkout</h3>
+              <p>
+                Payment is processed by Stripe on the storefront's own Stripe account. The storefront
+                is the seller on every order.
+              </p>
+            </li>
+            <li>
+              <span class="n">04</span>
+              <h3>Fulfilment</h3>
+              <p>
+                After payment the platform renders the print files on its servers and places the
+                order with a print-on-demand provider, which prints and ships it.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="roles" aria-labelledby="roles-h">
+          <p class="label">Who does what</p>
+          <h2 id="roles-h">Our customers are storefronts, not shoppers.</h2>
+          <div class="roles">
+            <div class="role">
+              <h3>The storefront</h3>
+              <p>
+                A company that runs its shop on the platform under its own brand and domain. It is
+                the seller: it takes the payment, answers for the order, handles returns and sales
+                tax, and pays the artists whose work it sells.
+              </p>
+            </div>
+            <div class="role">
+              <h3>PsyberSoft</h3>
+              <p>
+                Provides and operates the software. PsyberSoft is paid a flat platform fee on each
+                order, collected through Stripe Connect. It does not sell goods to the public and
+                does not hold a storefront's or an artist's money.
+              </p>
+            </div>
+          </div>
+          <p class="note">
+            The platform is in development and has not launched. Its first storefront will be
+            Loomatik (<a href="https://loomatik.com/">loomatik.com</a>), operated by Loomatik Ltd. We
+            are not taking on other storefronts yet.
+          </p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-h">
+          <p class="label">Contact</p>
+          <h2 id="contact-h">Write to us.</h2>
+          <dl class="contact">
+            <div>
+              <dt class="label">Email</dt>
+              <dd><a href="mailto:contact@psybersoft.com">contact@psybersoft.com</a></dd>
+            </div>
+            <div>
+              <dt class="label">Company</dt>
+              <dd>PsyberSoft LLC, a Colorado limited liability company</dd>
+            </div>
+          </dl>
+          <div class="fine">
+            <div>
+              <h3>If you bought from a storefront</h3>
+              <p>
+                Your order is with that storefront. It is the seller and the party responsible for
+                your order information, and its terms, returns policy and privacy policy apply.
+                Please contact it directly; its details are on its site and in your order email.
+              </p>
+            </div>
+            <div>
+              <h3>Privacy on this page</h3>
+              <p>
+                This is a single static page. It sets no cookies, runs no analytics, has no forms
+                and loads nothing from third parties. The server that delivers it sees your IP
+                address and browser details, as any web server does.
+              </p>
+              <p>If you email us, we use your message and address to reply to you.</p>
+            </div>
+            <div>
+              <h3>Terms</h3>
+              <p>
+                The platform is provided to storefront operators under a written services agreement.
+                This page describes the company and is not an offer of goods or services to the
+                public.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 PsyberSoft LLC · Colorado, USA</span>
+        <span class="bar" aria-hidden="true">
+          <svg width="88" height="14" viewBox="0 0 88 14">
+            <rect width="20" height="14" fill="#00a4d6" />
+            <rect x="22" width="20" height="14" fill="#d6177a" />
+            <rect x="44" width="20" height="14" fill="#f2c500" />
+            <rect x="66" width="20" height="14" fill="currentColor" />
+          </svg>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="11" cy="11" r="6" />
+            <path d="M11 0v22M0 11h22" />
+          </svg>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
